@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nomen — ENS-named testnet trading agent</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="banner">Ethereum Sepolia testnet only. No mainnet. No real funds.</p>
+      <header>
+        <p class="eyebrow">ETHGlobal Agentic Markets · Classic track</p>
+        <h1>Nomen</h1>
+        <p class="lede">
+          Look up the agent by its ENS name. The trading address comes from live
+          Sepolia resolution, not a hard-coded wallet. Then it plans a Uniswap v4
+          swap against official Sepolia contracts.
+        </p>
+      </header>
+
+      <form id="resolve-form">
+        <label for="ens-name">ENS name</label>
+        <div class="row">
+          <input id="ens-name" name="name" type="text" spellcheck="false" placeholder="your-agent.eth" autocomplete="off" />
+          <button type="submit">Resolve on Sepolia</button>
+        </div>
+        <p class="hint">
+          Until the agent name is registered, try the official Sepolia smoke-test
+          name <code>ur.integration-tests.eth</code>. It should resolve to
+          <code>0x2222…2222</code>. That name is not our agent and has no
+          <code>agent-context</code> record.
+        </p>
+      </form>
+
+      <section id="status" hidden></section>
+
+      <section id="identity" hidden>
+        <h2>Resolved identity</h2>
+        <dl id="identity-fields"></dl>
+        <pre id="context-block" hidden></pre>
+        <button type="button" id="plan-btn">Plan Uniswap v4 swap (dry run)</button>
+      </section>
+
+      <section id="plan" hidden>
+        <h2>Swap plan</h2>
+        <p id="plan-summary"></p>
+        <dl id="plan-fields"></dl>
+      </section>
+    </main>
+    <footer>
+      Official contracts: Uniswap v4 Quoter
+      <code>0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244</code>
+      · Universal Router 2.1.2
+      <code>0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3</code>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
