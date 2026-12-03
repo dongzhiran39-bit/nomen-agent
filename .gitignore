@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+web/dist/
+coverage/
+*.tsbuildinfo
+
+# Local secrets — never commit keys, seeds, or API tokens
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+keystore/
+wallets/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Foundry / Solidity (when added)
+cache/
+out/
+broadcast/
+lib/
+
+# Logs and scratch
+*.log
+.tmp/
