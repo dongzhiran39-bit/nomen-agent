@@ -1,0 +1,29 @@
+{
+  "name": "nomen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ENS-named AI trading agent, demoed on Uniswap v4 Ethereum Sepolia. Testnet only.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "vite --config web/vite.config.ts",
+    "demo:ens": "tsx src/cli.ts resolve ur.integration-tests.eth --network sepolia",
+    "demo:plan": "tsx src/cli.ts plan --name ur.integration-tests.eth",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "^2.41.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6",
+    "vitest": "^4.0.15"
+  }
+}
