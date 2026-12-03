@@ -85,6 +85,13 @@ planBtn.addEventListener("click", async () => {
     }
     if (plan.swap) {
       field(planFields, "Would send to", plan.swap.to);
+      field(planFields, "Value", plan.swap.value.toString());
+      field(planFields, "Commands", plan.swap.commands);
+      field(planFields, "Actions", plan.swap.actions);
+      field(planFields, "Min out", `${plan.swap.amountOutMinimum} (${plan.swap.slippageBps} bps)`);
+      field(planFields, "Deadline", plan.swap.deadline.toString());
+      field(planFields, "Encoding", plan.swap.encoding);
+      field(planFields, "Calldata", plan.swap.data);
       field(planFields, "Broadcast", plan.swap.broadcastEnabled ? "enabled" : "disabled (this run)");
     }
     if (plan.quoteError) field(planFields, "Quote error", plan.quoteError);

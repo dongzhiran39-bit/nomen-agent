@@ -65,6 +65,12 @@ async function main(): Promise<void> {
     if (plan.swap) {
       console.log(`Swap to:    ${plan.swap.to}`);
       console.log(`Swap value: ${plan.swap.value}`);
+      console.log(`Commands:   ${plan.swap.commands}`);
+      console.log(`Actions:    ${plan.swap.actions}`);
+      console.log(`Min out:    ${plan.swap.amountOutMinimum} (${plan.swap.slippageBps} bps slippage)`);
+      console.log(`Deadline:   ${plan.swap.deadline}`);
+      console.log(`Encoding:   ${plan.swap.encoding}`);
+      console.log(`Calldata:   ${plan.swap.data}`);
       console.log(`Broadcast:  ${plan.swap.broadcastEnabled}`);
       console.log(plan.swap.note);
     }
@@ -79,7 +85,7 @@ Commands:
   nomen resolve <name.eth>
   nomen plan --name <name.eth> [--amount 0.001]
 
-Broadcasting swaps is disabled in this foundation run.
+Prepared calldata is shown, not sent. Broadcasting stays disabled.
 `);
 }
 

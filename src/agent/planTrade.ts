@@ -74,7 +74,8 @@ export async function planTrade(
       summary:
         `Resolved ${identity.normalized} -> ${identity.address}. ` +
         `Quoted ${quote.amountIn} of ${quote.tokenIn} for ${quote.amountOut} of ${quote.tokenOut} ` +
-        `via Uniswap v4 Quoter ${quote.quoter}. Swap would go to Universal Router 2.1.2 ${quote.router}. ` +
+        `via Uniswap v4 Quoter ${quote.quoter}. Prepared Universal Router 2.1.2 V4_SWAP calldata ` +
+        `(${swap.encoding}, commands ${swap.commands}, actions ${swap.actions}) to ${swap.to}. ` +
         `Broadcast is disabled in this run.`,
     };
   } catch (error) {
