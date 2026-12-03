@@ -53,7 +53,7 @@ Code to point reviewers at:
 
 - Official addresses: [`src/uniswap/addresses.ts`](src/uniswap/addresses.ts)
 - Onchain exact-input quote via the v4 Quoter: [`src/uniswap/quote.ts`](src/uniswap/quote.ts) (`quoteExactInputSingle`)
-- Swap plan targeting Universal Router 2.1.2 (dry-run, stub calldata in this run): [`src/uniswap/swap.ts`](src/uniswap/swap.ts)
+- Real Universal Router 2.1.2 V4_SWAP encoding (SWAP_EXACT_IN_SINGLE + SETTLE_ALL + TAKE_ALL, still dry-run): [`src/uniswap/encodeV4Swap.ts`](src/uniswap/encodeV4Swap.ts), [`src/uniswap/swap.ts`](src/uniswap/swap.ts)
 - Mainnet hard-stop: [`src/config/safety.ts`](src/config/safety.ts)
 - ENS identity used as the swapper: [`src/ens/resolveAgent.ts`](src/ens/resolveAgent.ts), [`src/agent/planTrade.ts`](src/agent/planTrade.ts)
 
@@ -78,7 +78,7 @@ The Uniswap Trading API is documented but needs an API key. This run does not cr
 - Unit tests for ENS record keys, non-hard-coded resolution, mainnet refusal, and official Uniswap addresses (`npm test`, 16 passing on 2026-12-03).
 - Live Sepolia ENS resolution, no wallet required. Official test name `ur.integration-tests.eth` resolved to `0x2222222222222222222222222222222222222222` via a public RPC (the ENSv2 Universal Resolver smoke test).
 - Live Uniswap v4 quote on Sepolia, still no wallet and no broadcast. On 2026-12-03 a 0.001 ETH exact-input quote against Circle Sepolia USDC (`0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`) in a 0.30% unhooked pool returned `47090437` units of USDC (6 decimals) from Quoter `0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`.
-- Trade planner uses only the ENS-resolved address as the would-be swapper. Swap calldata is still a stub; broadcast stays disabled.
+- Trade planner uses only the ENS-resolved address as the would-be swapper. It prepares real Universal Router 2.1.2 V4_SWAP calldata (command `0x10`, actions `0x060c0f`) with 50 bps slippage. Broadcast stays disabled; nothing is sent.
 
 ## What is left before a qualifying demo
 
@@ -86,7 +86,7 @@ See [docs/NEXT-STEPS.md](docs/NEXT-STEPS.md). Short version:
 
 1. Throwaway Sepolia wallet + faucet ETH + MockUSDC (Jerry approval; never a real account).
 2. Register the agent name on Sepolia and set ENSIP-26 records so it resolves.
-3. Confirm or seed a liquid Uniswap v4 pool; encode a real router swap; optionally finish the v4 hook.
+3. Approve a throwaway Sepolia key, then broadcast the already-encoded V4_SWAP against the pool that quoted. Optionally finish and deploy the v4 hook.
 4. Publish a public GitHub repo (outward action).
 5. Submit the Uniswap feedback form with the public `FEEDBACK.md` URL.
 6. Host a live demo URL (ENS will not accept video-only).

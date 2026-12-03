@@ -19,10 +19,12 @@ Do not do this until Jerry approves creating or using a disposable testnet key. 
 
 ## 2. Live Uniswap swap on Sepolia
 
-1. Confirm a liquid Sepolia v4 pool (WETH / a test USDC, or a pool we seed ourselves).
-2. Turn the quote planner into a broadcast path that sends to Universal Router 2.1.2 (`0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3`) only on chain 11155111.
+Universal Router 2.1.2 V4_SWAP calldata is already encoded from the live quote (see `src/uniswap/encodeV4Swap.ts`). Still dry-run: nothing is sent.
+
+1. Keep using the native ETH / Circle USDC 0.30% unhooked Sepolia pool that already quoted, or re-check liquidity before a broadcast.
+2. After Jerry approves a throwaway Sepolia key, add a guarded broadcast path that sends the prepared `execute(commands, inputs, deadline)` to Universal Router 2.1.2 (`0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3`) only on chain 11155111. Refuse mainnet. Never use a real trading account.
 3. Show the transaction on a Sepolia explorer in the UI.
-4. Optional Uniswap depth: a v4 hook that allows swaps only from the current ENS-resolved agent address. Use the official [v4-template](https://github.com/uniswapfoundation/v4-template) when Foundry is available. Sketch: `contracts/EnsAgentGateHook.sol`.
+4. Optional Uniswap depth: finish `contracts/EnsAgentGateHook.sol` against the official [v4-template](https://github.com/uniswapfoundation/v4-template) when Foundry is available, deploy it, and pass hookData if needed.
 
 ## 3. A hosted live demo URL
 

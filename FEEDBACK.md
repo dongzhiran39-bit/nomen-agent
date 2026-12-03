@@ -16,6 +16,7 @@ Source pointers (update line numbers if the files move):
 - Mainnet / real-fund guard: `src/config/safety.ts`
 - Quote planner: `src/uniswap/quote.ts`
 - Swap transaction planner: `src/uniswap/swap.ts`
+- Universal Router 2.1.2 V4_SWAP encoder: `src/uniswap/encodeV4Swap.ts`
 
 We did not use the Uniswap Trading API (`https://trade-api.gateway.uniswap.org/v1/quote`) in this first pass. The official docs require an `x-api-key` from the Uniswap Developer Dashboard. Creating that account was out of scope for the opening run, so the default path is the onchain Quoter. The API remains an optional later upgrade if a key is provided via env, never committed.
 
@@ -42,4 +43,4 @@ We did not use the Uniswap Trading API (`https://trade-api.gateway.uniswap.org/v
 
 Written December 3, 2026 during the first foundation run, before any swap was broadcast.
 
-A live onchain quote did succeed the same day: 0.001 ETH in, `47090437` Circle Sepolia USDC out, 0.30% fee, unhooked pool, tokens `0x0000000000000000000000000000000000000000` and `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`, via Quoter `0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`. Swap calldata is still a stub and must not be sent. Update this file with a pool id, a test transaction hash, and any hook work before submitting the form.
+A live onchain quote did succeed on 2026-12-03: 0.001 ETH in, `47090437` Circle Sepolia USDC out, 0.30% fee, unhooked pool, tokens `0x0000000000000000000000000000000000000000` and `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`, via Quoter `0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`. The planner now encodes a real Universal Router 2.1.2 `V4_SWAP` (`execute` with command `0x10` and actions `SWAP_EXACT_IN_SINGLE`, `SETTLE_ALL`, `TAKE_ALL`, including the 2.1.1+ `minHopPriceX36` field set to 0). Calldata is prepared and shown only; it must not be sent until a throwaway Sepolia key is approved. Update this file with a test transaction hash and any hook work before submitting the form.

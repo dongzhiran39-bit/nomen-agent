@@ -52,3 +52,9 @@ contract EnsAgentGateHookSketch is IEnsAgentGateHook {
         return swapper != address(0) && swapper == allowedSwapper;
     }
 }
+
+/// Current TypeScript encoder (`src/uniswap/encodeV4Swap.ts`) passes empty
+/// `hookData` (`0x`) because this hook is not deployed. After a later Foundry
+/// deploy on Sepolia, `planSwap` should set `hookData` if the hook requires it,
+/// then `syncFromResolved` with the live ENS addr before any broadcast.
+/// Hook flags to request then: beforeSwap only (beforeAddLiquidity false).
