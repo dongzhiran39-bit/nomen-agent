@@ -14,4 +14,11 @@ export {
 } from "./ens/resolveAgent.ts";
 export { SEPOLIA_TOKENS, UNISWAP_SEPOLIA } from "./uniswap/addresses.ts";
 export { buildPoolKey, defaultDemoPair, quoteExactInputSingle } from "./uniswap/quote.ts";
-export { planSwap } from "./uniswap/swap.ts";
+export { planSwap, type PlannedSwap } from "./uniswap/swap.ts";
+export {
+  DEFAULT_SLIPPAGE_BPS,
+  V4_SWAP_COMMAND,
+  applySlippage,
+  decodeExactInputSingleExecute,
+  encodeExactInputSingleSwap,
+} from "./uniswap/encodeV4Swap.ts";

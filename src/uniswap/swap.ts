@@ -1,7 +1,22 @@
-import { type Address, type Hex, encodeFunctionData, parseAbi } from "viem";
+import { type Address, type Hex, zeroAddress } from "viem";
 import { assertTestnetChain } from "../config/safety.ts";
 import { UNISWAP_SEPOLIA } from "./addresses.ts";
+import {
+  DEFAULT_DEADLINE_SECONDS,
+  DEFAULT_SLIPPAGE_BPS,
+  applySlippage,
+  encodeExactInputSingleSwap,
+  type EncodedExactInputSingleSwap,
+} from "./encodeV4Swap.ts";
 import type { QuoteResult } from "./quote.ts";
+
+export type PlanSwapOptions = {
+  slippageBps?: number;
+  /** Unix seconds. If omitted, now + 15 minutes. */
+  deadline?: bigint;
+  /** Optional clock for tests. Ignored when deadline is set. */
+  nowSeconds?: number;
+};
 
 export type PlannedSwap = {
   chainId: number;
@@ -10,53 +25,69 @@ export type PlannedSwap = {
   value: bigint;
   swapper: Address;
   quote: QuoteResult;
+  commands: Hex;
+  inputs: Hex[];
+  actions: Hex;
+  deadline: bigint;
+  amountOutMinimum: bigint;
+  slippageBps: number;
+  minHopPriceX36: bigint;
+  encoding: "v4-exact-in-single-ur-2.1.2";
   /** Broadcast is disabled until a later run enables a throwaway testnet key. */
   broadcastEnabled: false;
   note: string;
 };
 
-const ROUTER_EXECUTE_ABI = parseAbi([
-  "function execute(bytes commands, bytes[] inputs, uint256 deadline) payable",
-]);
-
 /**
- * Prepare a swap transaction against official Sepolia Universal Router 2.1.2.
- *
- * Encoding a complete v4 `V4_SWAP` command is the next implementation step
- * (needs the Universal Router command bytes for the quoted pool). This first
- * run returns a clearly labeled plan: the official router, the resolved
- * swapper, the quote, and no broadcast.
+ * Prepare a real Universal Router 2.1.2 v4 exact-input swap from a Sepolia quote.
+ * Returns inspectable calldata and never broadcasts.
  */
-export function planSwap(quote: QuoteResult, swapper: Address): PlannedSwap {
+export function planSwap(
+  quote: QuoteResult,
+  swapper: Address,
+  options: PlanSwapOptions = {},
+): PlannedSwap {
   assertTestnetChain(quote.chainId, "planSwap");
+  if (swapper === zeroAddress) {
+    throw new Error("swapper must be a resolved non-zero address");
+  }
 
-  // Placeholder calldata so the plan is inspectable and always targets the
-  // official 2.1.2 router. A later pass will replace this with real v4
-  // command encoding (or Trading API calldata if a key is provided).
-  const deadline = BigInt(Math.floor(Date.now() / 1000) + 15 * 60);
-  const data = encodeFunctionData({
-    abi: ROUTER_EXECUTE_ABI,
-    functionName: "execute",
-    args: ["0x00", [], deadline],
-  });
-
-  const value = isNative(quote.tokenIn) ? quote.amountIn : 0n;
+  const slippageBps = options.slippageBps ?? DEFAULT_SLIPPAGE_BPS;
+  const amountOutMinimum = applySlippage(quote.amountOut, slippageBps);
+  const nowSeconds = options.nowSeconds ?? Math.floor(Date.now() / 1000);
+  const deadline = options.deadline ?? BigInt(nowSeconds + DEFAULT_DEADLINE_SECONDS);
+  const encoded: EncodedExactInputSingleSwap = encodeExactInputSingleSwap(
+    {
+      poolKey: quote.poolKey,
+      zeroForOne: quote.zeroForOne,
+      tokenIn: quote.tokenIn,
+      tokenOut: quote.tokenOut,
+      amountIn: quote.amountIn,
+      amountOutMinimum,
+      minHopPriceX36: 0n,
+      hookData: "0x",
+    },
+    deadline,
+  );
 
   return {
     chainId: quote.chainId,
     to: UNISWAP_SEPOLIA.universalRouterV2_1_2,
-    data,
-    value,
+    data: encoded.data,
+    value: encoded.value,
     swapper,
     quote,
+    commands: encoded.commands,
+    inputs: encoded.inputs,
+    actions: encoded.actions,
+    deadline: encoded.deadline,
+    amountOutMinimum,
+    slippageBps,
+    minHopPriceX36: 0n,
+    encoding: "v4-exact-in-single-ur-2.1.2",
     broadcastEnabled: false,
     note:
-      "Dry-run only. Calldata is a stub execute() targeting Universal Router 2.1.2. " +
-      "Do not broadcast. Next step: encode a real v4 swap for a confirmed liquid Sepolia pool, " +
-      "then send from a throwaway Sepolia key — never a mainnet or real trading account.",
+      "Dry-run only. Calldata is a real Universal Router 2.1.2 V4_SWAP (SWAP_EXACT_IN_SINGLE + SETTLE_ALL + TAKE_ALL). " +
+      "Do not broadcast. A later run may send this from a throwaway Sepolia key — never a mainnet or real trading account.",
   };
-}
-
-function isNative(token: Address): boolean {
-  return token.toLowerCase() === "0x0000000000000000000000000000000000000000";
 }
