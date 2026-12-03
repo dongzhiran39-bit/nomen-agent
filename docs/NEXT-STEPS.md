@@ -5,17 +5,15 @@ Do these in order. Stop and ask Jerry before any outward or wallet-binding step.
 
 ## 1. Live ENS identity on Sepolia (highest ENS-prize risk)
 
-Needs a **throwaway Sepolia wallet** (not Jerry's real accounts), Sepolia ETH from a faucet, and MockUSDC minted from the official Sepolia token (see [ENS app-developer guide](https://docs.ens.domains/ensv2/tutorial-app-developers/) and [deployments](https://docs.ens.domains/learn/deployments/)).
+Throwaway Sepolia wallet created 2026-12-03 (public address in [SEPOLIA-AGENT.md](SEPOLIA-AGENT.md)). The private key is gitignored, mode 600, and must not be printed.
 
-Then:
+Blocked on Sepolia ETH. After Jerry claims 0.05 ETH from the [ETHGlobal faucet](https://ethglobal.com/faucet/sepolia-11155111) to that address (existing login, not Phantom), run:
 
-1. Deploy the account's Permissioned Resolver.
-2. Commit / reveal register the agent name (ENSv2, paid in MockUSDC, not ETH).
-3. Set address + `agent-context` + `agent-endpoint[web]` + `agent-endpoint[mcp]` so the name actually resolves.
-4. Point the demo's default name at that name.
-5. Confirm the CLI and UI resolve it without hard-coded addresses.
+```bash
+node scripts/register-ens-agent.mjs
+```
 
-Do not do this until Jerry approves creating or using a disposable testnet key. Never print the key, seed, or claim codes.
+The script deploys the Permissioned Resolver, commit/reveals `nomen-agent.eth` paid in mintable MockUSDC, and sets address + `agent-context` + `agent-endpoint[web]`. Then point the demo default at that name and confirm live resolution.
 
 ## 2. Live Uniswap swap on Sepolia
 

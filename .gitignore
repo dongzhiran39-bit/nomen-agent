@@ -29,3 +29,6 @@ lib/
 # Logs and scratch
 *.log
 .tmp/
+
+# Throwaway testnet wallet and other local secrets
+.secrets/

@@ -11,7 +11,8 @@
     "demo:ens": "tsx src/cli.ts resolve ur.integration-tests.eth --network sepolia",
     "demo:plan": "tsx src/cli.ts plan --name ur.integration-tests.eth",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "ens:register": "node scripts/register-ens-agent.mjs"
   },
   "engines": {
     "node": ">=20"

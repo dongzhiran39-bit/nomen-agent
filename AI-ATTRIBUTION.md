@@ -22,3 +22,9 @@ When you use Claude, Cursor, Copilot, or another tool on a later pass, add a sec
 - **Tool:** Grok Bot, directed by JerryD, working only in this directory.
 - **What AI assisted:** real Universal Router 2.1.2 `V4_SWAP` encoding (`src/uniswap/encodeV4Swap.ts`, `src/uniswap/swap.ts`), encoding tests, CLI/UI calldata display, and doc updates. Official Uniswap v4-sdk planner and Universal Router command docs were the encoding reference.
 - **What AI did not do:** broadcast a swap, bind a wallet, register an ENS name, publish the repo, submit forms, host a demo, or record a video.
+
+## 2026-12-03 (third run) — throwaway wallet and ENS registration prep
+
+- **Tool:** Grok Bot, directed by JerryD, working only in this directory.
+- **What AI assisted:** generating a disposable Sepolia wallet (address reported, key never printed), faucet research, ENSv2 registration script, and status docs.
+- **What AI did not do:** print or commit the key, bypass captchas, create new accounts, register the ENS name (blocked on faucet ETH), broadcast a Uniswap swap, publish the repo, or host a public demo.
