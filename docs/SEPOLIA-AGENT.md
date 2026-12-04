@@ -14,13 +14,13 @@ This is a newly generated Sepolia-only key. It is not Jerry's Phantom wallet (`0
 
 Checked on the official Sepolia ETH Registrar `0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3` on 2026-12-03: available, 1-year price `8000021` MockUSDC units (6 decimals, 8.000021), premium 0. MockUSDC at `0x240b0316df57887dbbe58b586508b19e633a14aa` is the official ENS test token (mintable, not real USDC).
 
-The name is **not registered yet**. Registration needs Sepolia ETH for gas. Once the address is funded, run:
+**Update 2026-12-04:** the name is now registered on Sepolia (tx `0xd628f171…34ee0`), resolves to this address, and `agent-endpoint[web]` points at the public demo. The registration step below is kept for reproducibility:
 
 ```bash
 node scripts/register-ens-agent.mjs
 ```
 
-## Faucet status (this run)
+## Faucet status (historical, from before funding)
 
 The throwaway address has 0 Sepolia ETH. Faucets tried or inspected, then stopped when they required a blocked step:
 

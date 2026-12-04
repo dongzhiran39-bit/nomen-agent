@@ -1,6 +1,6 @@
-# Uniswap Developer Feedback (draft)
+# Uniswap Developer Feedback
 
-This is a draft for the [Uniswap Developer Feedback Form](https://developers.uniswap.org/hackathon-feedback). It has **not** been submitted. Submit only after this repository is public and Jerry approves an outward form submission. The form must include a public URL to this file.
+This is the written feedback for the [Uniswap Developer Feedback Form](https://developers.uniswap.org/hackathon-feedback), published at <https://github.com/dongzhiran39-bit/nomen-agent/blob/main/FEEDBACK.md>.
 
 **Hackathon:** ETHGlobal Agentic Markets (Classic / From Scratch), December 3–6, 2026
 **Project:** Nomen — an ENS-named AI trading agent demoed on Uniswap v4, Ethereum Sepolia only
@@ -39,8 +39,10 @@ We did not use the Uniswap Trading API (`https://trade-api.gateway.uniswap.org/v
 2. Allow unauthenticated Trading API quotes on official testnets, or ship a documented onchain-only recipe next to the API guide.
 3. Keep listing Universal Router versions and sunset dates as prominently as they are now — that part is excellent.
 
-## Status at draft time
+## Status (updated December 4, 2026)
 
-Written December 3, 2026 during the first foundation run, before any swap was broadcast.
+A real swap was broadcast on Ethereum Sepolia through Universal Router 2.1.2 using the `V4_SWAP` encoding in `src/uniswap/encodeV4Swap.ts` (command `0x10`; actions `SWAP_EXACT_IN_SINGLE`, `SETTLE_ALL`, `TAKE_ALL`; `minHopPriceX36` = 0): 0.0005 test ETH in, Circle Sepolia USDC out, native ETH / USDC 0.30% unhooked pool, swapper address resolved from `nomen-agent.eth`. Transaction: [`0xf9e864df…4328d`](https://sepolia.etherscan.io/tx/0xf9e864df69009b310289e41267aecafd25ddf87589f07aa2c80e50419604328d), status success. Script: `scripts/broadcast-sepolia-swap.ts`.
 
-A live onchain quote did succeed on 2026-12-03: 0.001 ETH in, `47090437` Circle Sepolia USDC out, 0.30% fee, unhooked pool, tokens `0x0000000000000000000000000000000000000000` and `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`, via Quoter `0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`. The planner now encodes a real Universal Router 2.1.2 `V4_SWAP` (`execute` with command `0x10` and actions `SWAP_EXACT_IN_SINGLE`, `SETTLE_ALL`, `TAKE_ALL`, including the 2.1.1+ `minHopPriceX36` field set to 0). Calldata is prepared and shown only; it must not be sent until a throwaway Sepolia key is approved. Update this file with a test transaction hash and any hook work before submitting the form.
+The earlier live quote (0.001 ETH -> `47090437` USDC units, via Quoter `0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`) was the source for choosing that pool.
+
+Not done: the v4 hook sketch (`contracts/EnsAgentGateHook.sol`) is not deployed, and the Trading API was not used.

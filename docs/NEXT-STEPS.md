@@ -1,4 +1,6 @@
-# Next build steps (after this foundation)
+# Next build steps (historical; steps 1–4 are DONE as of 2026-12-04)
+
+> Status 2026-12-04: ENS registered, Sepolia swap broadcast (tx 0xf9e864df…4328d), public repo and Pages demo live. Still open: hook deployment, demo video (Jerry's own voice), final ETHGlobal submission, Uniswap feedback form.
 
 Deadline: Sunday, December 6, 2026, 12:00 PM America/New_York.
 Do these in order. Stop and ask Jerry before any outward or wallet-binding step.

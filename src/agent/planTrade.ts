@@ -76,7 +76,7 @@ export async function planTrade(
         `Quoted ${quote.amountIn} of ${quote.tokenIn} for ${quote.amountOut} of ${quote.tokenOut} ` +
         `via Uniswap v4 Quoter ${quote.quoter}. Prepared Universal Router 2.1.2 V4_SWAP calldata ` +
         `(${swap.encoding}, commands ${swap.commands}, actions ${swap.actions}) to ${swap.to}. ` +
-        `Broadcast is disabled in this run.`,
+        `This page only plans (dry run). The live Sepolia swap was sent by scripts/broadcast-sepolia-swap.ts; see the README for the tx.`,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

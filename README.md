@@ -20,13 +20,14 @@ The demo starts with a name, not an address. `resolveAgent()` asks ENSv2 on Sepo
 ## Quick start (dry run, no wallet)
 
 ```bash
-cd /workspace/bounties/ethglobal-agentic-markets
+git clone https://github.com/dongzhiran39-bit/nomen-agent
+cd nomen-agent
 npm install
 npm test
 npm run dev
 ```
 
-Then open http://127.0.0.1:5173 and resolve an ENS name on Sepolia.
+Then open http://127.0.0.1:5173 and resolve `nomen-agent.eth` on Sepolia. Or use the [public demo](https://dongzhiran39-bit.github.io/nomen-agent/).
 
 CLI:
 
@@ -35,7 +36,7 @@ npx tsx src/cli.ts resolve some-name.eth
 npx tsx src/cli.ts plan --name some-name.eth
 ```
 
-Broadcasting a swap is disabled in this foundation run. Do not put a real or mainnet private key in `.env`.
+The CLI and web UI only plan swaps (dry run). The one broadcast swap was sent by [`scripts/broadcast-sepolia-swap.ts`](scripts/broadcast-sepolia-swap.ts) from a throwaway Sepolia wallet. Do not put a real or mainnet private key in `.env`.
 
 ## Uniswap integration — contracts and source lines
 
@@ -65,11 +66,11 @@ The Uniswap Trading API is documented but needs an API key. This run does not cr
 | --- | --- |
 | [PLAN.md](PLAN.md) | Short product and demo plan |
 | [docs/RULES-AND-ELIGIBILITY.md](docs/RULES-AND-ELIGIBILITY.md) | Official rules check and qualification verdict |
-| [docs/NEXT-STEPS.md](docs/NEXT-STEPS.md) | What to build next, in order |
-| [FEEDBACK.md](FEEDBACK.md) | Uniswap feedback draft (not submitted) |
+| [docs/NEXT-STEPS.md](docs/NEXT-STEPS.md) | Historical build order and what is still open |
+| [FEEDBACK.md](FEEDBACK.md) | Uniswap developer feedback (linked from the Uniswap prize submission) |
 | [AI-ATTRIBUTION.md](AI-ATTRIBUTION.md) | Required AI-use log |
 | `src/` | ENS + Uniswap TypeScript agent |
-| `web/` | Local demo UI |
+| `web/` | Demo UI (also the public Pages demo) |
 | `tests/` | Unit tests (no secrets, no broadcasts) |
 | `contracts/EnsAgentGateHook.sol` | Hook sketch for a later run (not deployed) |
 
@@ -80,17 +81,11 @@ The Uniswap Trading API is documented but needs an API key. This run does not cr
 - Live Uniswap v4 quote on Sepolia, still no wallet and no broadcast. On 2026-12-03 a 0.001 ETH exact-input quote against Circle Sepolia USDC (`0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`) in a 0.30% unhooked pool returned `47090437` units of USDC (6 decimals) from Quoter `0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244`.
 - Trade planner uses only the ENS-resolved address as the would-be swapper. It prepares real Universal Router 2.1.2 V4_SWAP calldata (command `0x10`, actions `0x060c0f`) with 50 bps slippage. Broadcast stays disabled; nothing is sent.
 
-## What is left before a qualifying demo
+## Status
 
-See [docs/NEXT-STEPS.md](docs/NEXT-STEPS.md). Short version:
+Done: ENS name registered with ENSIP-26 records; live Sepolia resolution in CLI and web UI; live v4 quote; real Universal Router 2.1.2 V4_SWAP broadcast on Sepolia; public repo; public demo; `FEEDBACK.md`; `AI-ATTRIBUTION.md`.
 
-1. Throwaway Sepolia wallet + faucet ETH + MockUSDC (Jerry approval; never a real account).
-2. Register the agent name on Sepolia and set ENSIP-26 records so it resolves.
-3. Approve a throwaway Sepolia key, then broadcast the already-encoded V4_SWAP against the pool that quoted. Optionally finish and deploy the v4 hook.
-4. Publish a public GitHub repo (outward action).
-5. Submit the Uniswap feedback form with the public `FEEDBACK.md` URL.
-6. Host a live demo URL (ENS will not accept video-only).
-7. Record a 2–4 minute, ≥720p video with Jerry's voice — no AI voiceover.
+Not done (honest limits): `contracts/EnsAgentGateHook.sol` is a sketch and is not deployed; the Uniswap Trading API is not used (it needs an API key); the web UI plans swaps but does not broadcast them.
 
 ## Safety
 

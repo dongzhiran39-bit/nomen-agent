@@ -92,7 +92,7 @@ planBtn.addEventListener("click", async () => {
       field(planFields, "Deadline", plan.swap.deadline.toString());
       field(planFields, "Encoding", plan.swap.encoding);
       field(planFields, "Calldata", plan.swap.data);
-      field(planFields, "Broadcast", plan.swap.broadcastEnabled ? "enabled" : "disabled (this run)");
+      field(planFields, "Broadcast", plan.swap.broadcastEnabled ? "enabled" : "disabled in this UI (dry run)");
     }
     if (plan.quoteError) field(planFields, "Quote error", plan.quoteError);
     planSection.hidden = false;
