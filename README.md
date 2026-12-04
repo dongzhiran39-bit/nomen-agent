@@ -98,3 +98,9 @@ See [docs/NEXT-STEPS.md](docs/NEXT-STEPS.md). Short version:
 - Only Ethereum Sepolia (11155111) is enabled.
 - `.env` is gitignored. `.env.example` has no secrets.
 - Never commit or print private keys, seed phrases, or claim codes.
+
+## Live links and testnet proof
+
+- Public demo: https://dongzhiran39-bit.github.io/nomen-agent/ (static build, served from the `gh-pages` branch)
+- ENS name: `nomen-agent.eth` on Ethereum Sepolia, registered in [tx `0xd628f171…34ee0`](https://sepolia.etherscan.io/tx/0xd628f1710429ebdf466877404d0dbfffd00e7ce5677dbdf5030a13cb40d34ee0). `agent-endpoint[web]` points at the demo above ([tx `0xf5a15c12…7177a`](https://sepolia.etherscan.io/tx/0xf5a15c127bf18f57a4294eb871bfdb206044f31d102a7cac3d8695f6bd07177a)).
+- Broadcast Uniswap v4 swap on Sepolia (0.0005 test ETH -> test USDC, swapper resolved from the ENS name): [tx `0xf9e864df…4328d`](https://sepolia.etherscan.io/tx/0xf9e864df69009b310289e41267aecafd25ddf87589f07aa2c80e50419604328d). Script: [`scripts/broadcast-sepolia-swap.ts`](scripts/broadcast-sepolia-swap.ts). Testnet only; the key is a throwaway Sepolia wallet and is not in this repo.

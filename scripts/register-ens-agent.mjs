@@ -283,7 +283,7 @@ async function main() {
     encodeFunctionData({
       abi: resolverWriteAbi,
       functionName: "setText",
-      args: [dnsName, "agent-endpoint[web]", "http://127.0.0.1:5173"],
+      args: [dnsName, "agent-endpoint[web]", "https://dongzhiran39-bit.github.io/nomen-agent/"],
     }),
     encodeFunctionData({
       abi: resolverWriteAbi,
