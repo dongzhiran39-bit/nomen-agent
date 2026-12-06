@@ -33,7 +33,7 @@ When you use Claude, Cursor, Copilot, or another tool on a later pass, add a sec
 
 - **Tool:** Grok Bot, directed by JerryD, who approved the throwaway Sepolia wallet, ENS registration, the public repo, and public hosting.
 - **What AI assisted:** `scripts/register-ens-agent.mjs` and `scripts/set-agent-endpoint.mjs` runs that registered `nomen-agent.eth` on Sepolia and set its ENSIP-26 records; `scripts/broadcast-sepolia-swap.ts` and the broadcast Uniswap v4 swap on Sepolia; the static Pages build of the demo UI; creating the public GitHub repo and the `gh-pages` branch; README, `FEEDBACK.md` and this file's updates; the submission text and narration script under `submission/`.
-- **What AI did not do:** touch Jerry's real wallet, use mainnet or real funds, bypass captchas. Final submission to ETHGlobal and the Uniswap feedback form are done by Jerry (or only on his explicit approval).
+- **What AI did not do:** touch Jerry's real wallet, use mainnet or real funds, or bypass captchas. Final submission to ETHGlobal and the Uniswap feedback form are done by Jerry (or only on his explicit approval).
 - **Accepted / edited / rejected:** all AI output above was reviewed by running the tests (`npm test`) and checking transactions on Sepolia; nothing was rejected beyond routine fixes.
 
 
