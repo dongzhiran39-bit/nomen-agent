@@ -32,7 +32,7 @@ Safety: Chain ID 1 is refused in code. Only Sepolia is enabled. No real funds, n
 - `scripts/register-ens-agent.mjs` registered the name (commit/reveal on the Sepolia ETH Registrar, paid in the ENS MockUSDC test token) and set the records; `scripts/broadcast-sepolia-swap.ts` sent the swap.
 - Demo UI: Vite static build, hosted on GitHub Pages. 22 unit tests (`npm test`) cover record keys, non-hard-coded resolution, mainnet refusal, official addresses and swap encoding.
 - Not done / honest limits: the `EnsAgentGateHook.sol` v4 hook is a sketch and not deployed; the Uniswap Trading API is not used (it needs an API key), the onchain Quoter is used instead; the web UI plans swaps but only the script broadcasts.
-- AI use: built with Grok Bot (coding assistant) under JerryD's direction. Details in `AI-ATTRIBUTION.md`. The demo video narration is recorded by Jerry himself.
+- AI use: built with Grok Bot (coding assistant) under JerryD's direction. Details in `AI-ATTRIBUTION.md`. The demo video narration is AI text-to-speech (disclosed).
 
 ## Links
 - Live demo: https://dongzhiran39-bit.github.io/nomen-agent/
@@ -42,7 +42,7 @@ Safety: Chain ID 1 is refused in code. Only Sepolia is enabled. No real funds, n
 - ENS name registration tx: https://sepolia.etherscan.io/tx/0xd628f1710429ebdf466877404d0dbfffd00e7ce5677dbdf5030a13cb40d34ee0
 - ENS endpoint update tx: https://sepolia.etherscan.io/tx/0xf5a15c127bf18f57a4294eb871bfdb206044f31d102a7cac3d8695f6bd07177a
 - Uniswap v4 swap tx: https://sepolia.etherscan.io/tx/0xf9e864df69009b310289e41267aecafd25ddf87589f07aa2c80e50419604328d
-- Demo video: TODO (Jerry records, uploads, and pastes the link)
+- Demo video: TODO (upload `video/nomen-demo.mp4`, AI text-to-speech narration, and paste the link)
 
 ## Prize selection (max 3 partners; choose these two)
 1. **ENS — Best Integration of AI Agents with ENSv2** ($5,000)

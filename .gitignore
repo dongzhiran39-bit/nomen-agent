@@ -33,3 +33,4 @@ lib/
 # Throwaway testnet wallet and other local secrets
 .secrets/
 dist-web/
+video/
